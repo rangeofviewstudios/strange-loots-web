@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Oswald, Bebas_Neue } from "next/font/google";
+import { Work_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import {
   getMusicGroupSchema,
@@ -7,24 +8,16 @@ import {
   getLocalBusinessSchema,
 } from "@/lib/structured-data";
 
-const inter = Inter({
-  variable: "--font-inter",
+const workSans = Work_Sans({
+  variable: "--font-work-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const oswald = Oswald({
-  variable: "--font-oswald",
-  subsets: ["latin"],
+const fraunces = localFont({
+  src: "../../public/FONTS/Fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf",
+  variable: "--font-fraunces",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const bebasNeue = Bebas_Neue({
-  variable: "--font-bebas-neue",
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -98,7 +91,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${oswald.variable} ${bebasNeue.variable}`}
+      className={`${workSans.variable} ${fraunces.variable}`}
     >
       <head>
         <script
