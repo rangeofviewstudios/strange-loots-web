@@ -1,0 +1,285 @@
+"use client";
+
+import { useState, useRef, useCallback, useEffect } from "react";
+import Image from "next/image";
+import { SOCIAL_LINKS, SITE_NAME } from "@/lib/constants";
+
+/* ── Social SVG icons ── */
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+    </svg>
+  );
+}
+
+function TwitterIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+    </svg>
+  );
+}
+
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  );
+}
+
+const ICON_MAP: Record<string, () => React.ReactElement> = {
+  instagram: InstagramIcon,
+  twitter: TwitterIcon,
+  tiktok: TikTokIcon,
+  youtube: YouTubeIcon,
+};
+
+/* ── Treasure Chest SVG ── */
+
+function TreasureChest() {
+  return (
+    <svg
+      viewBox="0 0 120 100"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-28 h-24 sm:w-32 sm:h-28 animate-chest-glow"
+    >
+      {/* Glow filter for question mark */}
+      <defs>
+        <filter id="qGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <linearGradient id="lidGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#C9A96E" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="#262220" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      {/* Chest body */}
+      <rect
+        x="18"
+        y="50"
+        width="84"
+        height="42"
+        rx="4"
+        fill="#1a1816"
+        stroke="#C9A96E"
+        strokeWidth="1.5"
+      />
+      {/* Body horizontal band */}
+      <line x1="18" y1="65" x2="102" y2="65" stroke="#C9A96E" strokeWidth="0.7" strokeOpacity="0.4" />
+
+      {/* Chest lid (dome, slightly ajar) */}
+      <g transform="rotate(-6, 18, 50)">
+        <path
+          d="M18,50 Q18,28 60,25 Q102,28 102,50 Z"
+          fill="#1a1816"
+          stroke="#C9A96E"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M18,50 Q18,28 60,25 Q102,28 102,50 Z"
+          fill="url(#lidGrad)"
+        />
+        {/* Lid highlight line */}
+        <path
+          d="M28,46 Q28,32 60,29 Q92,32 92,46"
+          fill="none"
+          stroke="#C9A96E"
+          strokeWidth="0.5"
+          strokeOpacity="0.3"
+        />
+      </g>
+
+      {/* Lock / keyhole */}
+      <circle cx="60" cy="62" r="5" fill="none" stroke="#C9A96E" strokeWidth="1.2" />
+      <rect x="58.5" y="63" width="3" height="5" rx="1" fill="#C9A96E" fillOpacity="0.6" />
+
+      {/* Question mark (glowing from inside the crack) */}
+      <text
+        x="60"
+        y="44"
+        textAnchor="middle"
+        fontSize="18"
+        fontFamily="var(--font-display)"
+        fill="#C9A96E"
+        filter="url(#qGlow)"
+      >
+        ?
+      </text>
+    </svg>
+  );
+}
+
+/* ── Anti-gravity letter style computation ── */
+
+const LETTERS = "STRANGE LOOTS".split("");
+
+function getLetterStyle(index: number): React.CSSProperties {
+  const total = LETTERS.length;
+  const center = (total - 1) / 2;
+  const offset = index - center;
+
+  return {
+    "--drift-x": `${offset * 14}px`,
+    "--drift-y": `${Math.abs(offset) * 8 + (index % 3) * 10}px`,
+    "--spin": `${offset * 7}deg`,
+    animationDelay: `${index * 40}ms`,
+  } as React.CSSProperties;
+}
+
+/* ── Footer Component ── */
+
+export default function Footer() {
+  const [isExploded, setIsExploded] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const triggerExplosion = useCallback(() => {
+    if (isExploded) return;
+    setIsExploded(true);
+    timeoutRef.current = setTimeout(() => {
+      setIsExploded(false);
+    }, 3200);
+  }, [isExploded]);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  return (
+    <footer id="footer" className="bg-brand-black py-16 sm:py-20 border-t border-white/[0.04]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Main grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 items-center">
+
+          {/* Left: nav + socials + email */}
+          <div className="flex flex-col items-center md:items-start gap-6 order-2 md:order-1">
+            {/* Nav links */}
+            <nav className="flex md:flex-col gap-6 md:gap-3">
+              <a
+                href="#music"
+                className="font-heading text-sm uppercase tracking-[0.2em] text-brand-muted/70 hover:text-brand-gold transition-colors duration-300"
+              >
+                Sound
+              </a>
+              <a
+                href="#merch"
+                className="font-heading text-sm uppercase tracking-[0.2em] text-brand-muted/70 hover:text-brand-gold transition-colors duration-300"
+              >
+                Cloth
+              </a>
+            </nav>
+
+            {/* Social icons */}
+            <div className="flex items-center gap-5">
+              {SOCIAL_LINKS.map((link) => {
+                const IconComponent = ICON_MAP[link.icon];
+                return (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.name}
+                    className="text-brand-muted/50 hover:text-brand-gold transition-all duration-300 hover:scale-110"
+                  >
+                    {IconComponent && <IconComponent />}
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* Email */}
+            <a
+              href="mailto:strangeloots@gmail.com"
+              className="text-sm text-brand-muted/50 hover:text-brand-gold transition-colors duration-300 tracking-wider"
+            >
+              strangeloots@gmail.com
+            </a>
+          </div>
+
+          {/* Center: treasure chest + anti-gravity text */}
+          <div className="flex flex-col items-center order-1 md:order-2">
+            {/* Anti-gravity text zone */}
+            <div className="relative h-24 w-full flex items-end justify-center overflow-visible">
+              <div className="absolute bottom-0 flex gap-[1px]">
+                {LETTERS.map((letter, i) => (
+                  <span
+                    key={i}
+                    className={`inline-block font-display text-2xl sm:text-3xl tracking-wider ${
+                      isExploded
+                        ? "animate-anti-gravity text-brand-gold"
+                        : "opacity-0"
+                    }`}
+                    style={isExploded ? getLetterStyle(i) : undefined}
+                  >
+                    {letter === " " ? "\u00A0" : letter}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Chest */}
+            <div
+              className="cursor-pointer select-none"
+              onMouseEnter={triggerExplosion}
+              onTouchStart={triggerExplosion}
+            >
+              <TreasureChest />
+            </div>
+
+            <p className="text-brand-muted/30 text-[0.6rem] tracking-[0.3em] uppercase mt-3">
+              Hover to loot
+            </p>
+          </div>
+
+          {/* Right: empty for grid alignment on desktop */}
+          <div className="hidden md:block order-3" />
+        </div>
+
+        {/* Bottom bar */}
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-16 pt-8 border-t border-white/[0.04]">
+          <p className="text-brand-muted/40 text-xs tracking-wider">
+            &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+          </p>
+
+          <a
+            href="https://www.rovstudios.com/sound"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 group hover:opacity-80 transition-opacity duration-300"
+          >
+            <span className="text-brand-muted/30 text-[0.6rem] tracking-[0.2em] uppercase group-hover:text-brand-muted/50 transition-colors duration-300">
+              Curated with intention by
+            </span>
+            <Image
+              src="/rovbrownlogo.png"
+              alt="R.O.V Studios"
+              width={28}
+              height={22}
+              className="object-contain opacity-50 group-hover:opacity-70 transition-opacity duration-300"
+            />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
