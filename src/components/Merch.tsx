@@ -31,7 +31,7 @@ export default function Merch() {
           }`}
         >
           {/* CTA-first layout: message + button left, single hero image right */}
-          <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
             {/* Left: copy + CTA */}
             <div>
               <p className="font-heading text-xs uppercase tracking-[0.4em] text-brand-pink mb-4">
@@ -48,7 +48,7 @@ export default function Merch() {
                   showCursor={false}
                 />
               </h2>
-              <p className="text-brand-muted leading-relaxed mb-10 max-w-md text-sm sm:text-base">
+              <p className="text-brand-white/60 leading-relaxed mb-10 max-w-md text-sm sm:text-base">
                 The clothing is the brand on your back. Same conviction that goes into every track, stitched into every piece.
               </p>
               <a

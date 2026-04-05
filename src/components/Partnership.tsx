@@ -35,7 +35,7 @@ export default function Partnership() {
             href="https://www.rovstudios.com/sound"
             target="_blank"
             rel="noopener noreferrer"
-            className="relative w-40 h-32 sm:w-56 sm:h-44 mb-8 block hover:opacity-80 transition-opacity duration-300"
+            className="relative w-40 h-32 sm:w-56 sm:h-44 mb-8 block hover:opacity-80 transition-opacity duration-300 logo-shine"
           >
             <Image
               src="/rovbrownlogo.png"

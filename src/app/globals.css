@@ -113,6 +113,34 @@ body.modal-open {
   51% { transform: scaleY(1); transform-origin: bottom; }
 }
 
+/* Logo shine sweep */
+@keyframes logo-shine {
+  0%, 70% { transform: translateX(-120%) skewX(-15deg); }
+  100% { transform: translateX(120%) skewX(-15deg); }
+}
+
+.logo-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(201, 169, 110, 0.25) 45%,
+    rgba(240, 235, 227, 0.35) 50%,
+    rgba(201, 169, 110, 0.25) 55%,
+    transparent 70%
+  );
+  transform: translateX(-120%) skewX(-15deg);
+  animation: logo-shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
 /* Footer chest glow */
 @keyframes chest-glow {
   0%, 100% { filter: drop-shadow(0 0 8px rgba(201, 169, 110, 0.25)); }

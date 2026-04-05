@@ -265,17 +265,17 @@ export default function Footer() {
             href="https://www.rovstudios.com/sound"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 group hover:opacity-80 transition-opacity duration-300"
+            className="flex items-center gap-3 group hover:opacity-80 transition-opacity duration-300"
           >
-            <span className="text-brand-muted/30 text-[0.6rem] tracking-[0.2em] uppercase group-hover:text-brand-muted/50 transition-colors duration-300">
+            <span className="text-brand-muted/40 text-xs sm:text-sm tracking-[0.2em] uppercase group-hover:text-brand-muted/60 transition-colors duration-300">
               Curated with intention by
             </span>
             <Image
               src="/rovbrownlogo.png"
               alt="R.O.V Studios"
-              width={28}
-              height={22}
-              className="object-contain opacity-50 group-hover:opacity-70 transition-opacity duration-300"
+              width={48}
+              height={38}
+              className="object-contain opacity-60 group-hover:opacity-80 transition-opacity duration-300"
             />
           </a>
         </div>

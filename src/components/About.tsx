@@ -70,13 +70,13 @@ export default function About() {
               </span>
             </div>
 
-            <p className="text-brand-muted leading-relaxed mb-5">
+            <p className="text-brand-white/60 leading-relaxed mb-5">
               I was born in Nigeria and raised on scripture before I ever touched
               a microphone. Strange Loots is what happens when you let faith lead
               and refuse to separate who you are from what you make.
             </p>
 
-            <p className="text-brand-muted leading-relaxed mb-8">
+            <p className="text-brand-white/60 leading-relaxed mb-8">
               The music and the clothing come from the same place. A kid from Lagos
               who landed in Atlanta with something to say and a God who said say it louder.
             </p>
