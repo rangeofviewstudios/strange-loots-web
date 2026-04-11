@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --black: #0C0A09;
+  --black: #0a0608;
   --black-pure: #000000;
-  --red: #B91C2E;
-  --red-dark: #8A1525;
-  --pink: #C4506B;
-  --pink-soft: #D4879A;
-  --white: #F0EBE3;
-  --white-muted: #958B80;
-  --gray-dark: #151210;
-  --gray-mid: #262220;
-  --gold: #C9A96E;
-  --gold-muted: #A08B5B;
+  --red: #ba1f33;
+  --red-dark: #8a1727;
+  --pink: #d45669;
+  --pink-soft: #e88895;
+  --white: #f5f0e8;
+  --white-muted: #a99db0;
+  --gray-dark: #1a0638;
+  --gray-mid: #240046;
+  --gold: #faac0f;
+  --gold-muted: #c88807;
 }
 
 @theme inline {
@@ -49,8 +49,8 @@
     to { opacity: 1; transform: scale(1); }
   }
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 15px rgba(185, 28, 46, 0.2); }
-    50% { box-shadow: 0 0 30px rgba(185, 28, 46, 0.35); }
+    0%, 100% { box-shadow: 0 0 15px rgba(186, 31, 51, 0.25); }
+    50% { box-shadow: 0 0 30px rgba(186, 31, 51, 0.45); }
   }
 }
 
@@ -82,11 +82,17 @@ body {
   background: var(--black);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--gray-mid);
+  background: var(--gold);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--gold-muted);
+}
+
+/* Firefox */
+html {
+  scrollbar-color: var(--gold) var(--black);
+  scrollbar-width: thin;
 }
 
 /* Body scroll lock class */
@@ -136,9 +142,9 @@ body.modal-open {
   background: linear-gradient(
     105deg,
     transparent 30%,
-    rgba(201, 169, 110, 0.25) 45%,
-    rgba(240, 235, 227, 0.35) 50%,
-    rgba(201, 169, 110, 0.25) 55%,
+    rgba(250, 172, 15, 0.28) 45%,
+    rgba(245, 240, 232, 0.4) 50%,
+    rgba(250, 172, 15, 0.28) 55%,
     transparent 70%
   );
   transform: translateX(-120%) skewX(-15deg);
@@ -148,38 +154,65 @@ body.modal-open {
 
 /* Footer chest glow */
 @keyframes chest-glow {
-  0%, 100% { filter: drop-shadow(0 0 8px rgba(201, 169, 110, 0.25)); }
-  50% { filter: drop-shadow(0 0 22px rgba(201, 169, 110, 0.55)); }
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(250, 172, 15, 0.3)); }
+  50% { filter: drop-shadow(0 0 24px rgba(250, 172, 15, 0.65)); }
 }
 
 .animate-chest-glow {
   animation: chest-glow 3s ease-in-out infinite;
 }
 
-/* Footer anti-gravity letter explosion */
+/* Reading-guide shine — slow sweep across body copy to draw the eye left→right */
+.text-guide-shine {
+  background-image: linear-gradient(
+    100deg,
+    rgba(245, 240, 232, 0.55) 0%,
+    rgba(245, 240, 232, 0.55) 38%,
+    rgba(250, 172, 15, 0.95) 48%,
+    rgba(245, 240, 232, 1) 50%,
+    rgba(250, 172, 15, 0.95) 52%,
+    rgba(245, 240, 232, 0.55) 62%,
+    rgba(245, 240, 232, 0.55) 100%
+  );
+  background-size: 220% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: text-guide-shine 5.5s ease-in-out infinite;
+}
+
+@keyframes text-guide-shine {
+  0%   { background-position: 120% 0; }
+  55%  { background-position: -40% 0; }
+  100% { background-position: -40% 0; }
+}
+
+/* Footer anti-gravity letter explosion — letters burst from a shared origin (center-bottom above the chest) */
 @keyframes anti-gravity {
   0% {
     opacity: 0;
-    transform: translateY(0) translateX(0) rotate(0deg) scale(0.5);
+    transform: translate(-50%, 0) translate(0, 0) rotate(0deg) scale(0.2);
   }
-  12% {
+  15% {
     opacity: 1;
-    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+    transform: translate(-50%, 0) translate(0, 0) rotate(0deg) scale(1.1);
   }
-  50% {
+  55% {
     opacity: 1;
     transform:
-      translateY(calc(-50px + var(--drift-y, 0px) * -1))
-      translateX(var(--drift-x, 0px))
+      translate(-50%, 0)
+      translate(var(--drift-x, 0px), calc(-60px - var(--drift-y, 0px)))
       rotate(var(--spin, 0deg))
-      scale(1.05);
+      scale(1);
   }
   100% {
     opacity: 0;
     transform:
-      translateY(calc(-90px + var(--drift-y, 0px) * -1.6))
-      translateX(calc(var(--drift-x, 0px) * 1.6))
-      rotate(calc(var(--spin, 0deg) * 2))
+      translate(-50%, 0)
+      translate(calc(var(--drift-x, 0px) * 1.6), calc(-110px - var(--drift-y, 0px) * 1.6))
+      rotate(calc(var(--spin, 0deg) * 1.8))
       scale(0.7);
   }
 }

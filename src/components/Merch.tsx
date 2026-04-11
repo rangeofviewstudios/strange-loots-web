@@ -35,21 +35,23 @@ export default function Merch() {
             {/* Left: copy + CTA */}
             <div>
               <p className="font-heading text-xs uppercase tracking-[0.4em] text-brand-pink mb-4">
-                Second Skin
+                The Cloth
               </p>
               <h2
                 className="font-display tracking-wider text-brand-white mb-6"
                 style={{ fontSize: "clamp(3rem, 8vw, 6rem)" }}
               >
                 <TextType
-                  texts={["WEAR THE VISION"]}
+                  texts={["WORN ON PURPOSE"]}
                   typingSpeed={50}
                   pauseDuration={60000}
                   showCursor={false}
                 />
               </h2>
-              <p className="text-brand-white/60 leading-relaxed mb-10 max-w-md text-sm sm:text-base">
-                The clothing is the brand on your back. Same conviction that goes into every track, stitched into every piece.
+              <p className="text-guide-shine leading-relaxed mb-10 max-w-md text-sm sm:text-base">
+                I make the clothes I actually want to wear. Same hands
+                that write the songs. Put it on, carry the message.
+                That&rsquo;s it.
               </p>
               <a
                 href={SHOP_URL}
@@ -68,7 +70,7 @@ export default function Merch() {
             <div className="relative aspect-[3/4] overflow-hidden group">
               <Image
                 src="/redsofastrange.JPEG"
-                alt="Strange Loots - Red Collection"
+                alt="Strange Loots streetwear — red collection lookbook"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -84,7 +86,7 @@ export default function Merch() {
             <div className="relative aspect-[16/9] overflow-hidden group">
               <Image
                 src="/blacksofastrange.JPEG"
-                alt="Strange Loots - Black Collection"
+                alt="Strange Loots streetwear — black collection lookbook"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="50vw"
@@ -96,7 +98,7 @@ export default function Merch() {
             <div className="relative aspect-[16/9] overflow-hidden group">
               <Image
                 src="/aptstrange.JPEG"
-                alt="Strange Loots - Lifestyle"
+                alt="Strange Loots streetwear — Atlanta apartment lifestyle shot"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="50vw"

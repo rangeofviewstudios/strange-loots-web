@@ -26,10 +26,10 @@ export const STREAMING_LINKS = [
 ] as const;
 
 export const SOCIAL_LINKS = [
-  { name: "Instagram", url: "#", icon: "instagram" },
-  { name: "Twitter", url: "#", icon: "twitter" },
-  { name: "TikTok", url: "#", icon: "tiktok" },
-  { name: "YouTube", url: `https://www.youtube.com/watch?v=${LATEST_YOUTUBE_VIDEO_ID}`, icon: "youtube" },
+  { name: "Instagram", url: "https://www.instagram.com/mr.strangeloots/", icon: "instagram" },
+  { name: "Twitter", url: "https://x.com/mrstrangeloots", icon: "twitter" },
+  { name: "TikTok", url: "https://www.tiktok.com/@mr.strangeloots", icon: "tiktok" },
+  { name: "YouTube", url: "https://www.youtube.com/@Mr.Strangeloots/videos", icon: "youtube" },
 ] as const;
 
 export const SHOP_URL = "https://strangeloots.com";

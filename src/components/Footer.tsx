@@ -65,8 +65,8 @@ function TreasureChest() {
           </feMerge>
         </filter>
         <linearGradient id="lidGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#C9A96E" stopOpacity="0.15" />
-          <stop offset="100%" stopColor="#262220" stopOpacity="0" />
+          <stop offset="0%" stopColor="#faac0f" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="#240046" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -77,19 +77,19 @@ function TreasureChest() {
         width="84"
         height="42"
         rx="4"
-        fill="#1a1816"
-        stroke="#C9A96E"
+        fill="#1a0638"
+        stroke="#faac0f"
         strokeWidth="1.5"
       />
       {/* Body horizontal band */}
-      <line x1="18" y1="65" x2="102" y2="65" stroke="#C9A96E" strokeWidth="0.7" strokeOpacity="0.4" />
+      <line x1="18" y1="65" x2="102" y2="65" stroke="#faac0f" strokeWidth="0.7" strokeOpacity="0.4" />
 
       {/* Chest lid (dome, slightly ajar) */}
       <g transform="rotate(-6, 18, 50)">
         <path
           d="M18,50 Q18,28 60,25 Q102,28 102,50 Z"
-          fill="#1a1816"
-          stroke="#C9A96E"
+          fill="#1a0638"
+          stroke="#faac0f"
           strokeWidth="1.5"
         />
         <path
@@ -100,15 +100,15 @@ function TreasureChest() {
         <path
           d="M28,46 Q28,32 60,29 Q92,32 92,46"
           fill="none"
-          stroke="#C9A96E"
+          stroke="#faac0f"
           strokeWidth="0.5"
           strokeOpacity="0.3"
         />
       </g>
 
       {/* Lock / keyhole */}
-      <circle cx="60" cy="62" r="5" fill="none" stroke="#C9A96E" strokeWidth="1.2" />
-      <rect x="58.5" y="63" width="3" height="5" rx="1" fill="#C9A96E" fillOpacity="0.6" />
+      <circle cx="60" cy="62" r="5" fill="none" stroke="#faac0f" strokeWidth="1.2" />
+      <rect x="58.5" y="63" width="3" height="5" rx="1" fill="#faac0f" fillOpacity="0.6" />
 
       {/* Question mark (glowing from inside the crack) */}
       <text
@@ -117,7 +117,7 @@ function TreasureChest() {
         textAnchor="middle"
         fontSize="18"
         fontFamily="var(--font-display)"
-        fill="#C9A96E"
+        fill="#faac0f"
         filter="url(#qGlow)"
       >
         ?
@@ -135,11 +135,18 @@ function getLetterStyle(index: number): React.CSSProperties {
   const center = (total - 1) / 2;
   const offset = index - center;
 
+  // Spread horizontally from the chest's center — widest for outer letters
+  const driftX = offset * 34 + (index % 2 === 0 ? 10 : -10);
+  // Arc upward — middle letters fly highest, with some jitter
+  const arc = 36 - Math.abs(offset) * 3;
+  const driftY = arc + (index % 3) * 8;
+  const spin = offset * 14 + (index % 2 === 0 ? 10 : -10);
+
   return {
-    "--drift-x": `${offset * 14}px`,
-    "--drift-y": `${Math.abs(offset) * 8 + (index % 3) * 10}px`,
-    "--spin": `${offset * 7}deg`,
-    animationDelay: `${index * 40}ms`,
+    "--drift-x": `${driftX}px`,
+    "--drift-y": `${driftY}px`,
+    "--spin": `${spin}deg`,
+    animationDelay: `${index * 45}ms`,
   } as React.CSSProperties;
 }
 
@@ -164,7 +171,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer id="footer" className="bg-brand-black py-16 sm:py-20 border-t border-white/[0.04]">
+    <footer id="footer" aria-label="Site footer" className="bg-brand-black py-16 sm:py-20 border-t border-white/[0.04]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Main grid */}
@@ -173,16 +180,16 @@ export default function Footer() {
           {/* Left: nav + socials + email */}
           <div className="flex flex-col items-center md:items-start gap-6 order-2 md:order-1">
             {/* Nav links */}
-            <nav className="flex md:flex-col gap-6 md:gap-3">
+            <nav aria-label="Footer" className="flex md:flex-col gap-6 md:gap-3">
               <a
                 href="#music"
-                className="font-heading text-sm uppercase tracking-[0.2em] text-brand-muted/70 hover:text-brand-gold transition-colors duration-300"
+                className="font-heading text-sm uppercase tracking-[0.2em] text-brand-gold hover:text-brand-white transition-colors duration-300"
               >
                 Sound
               </a>
               <a
                 href="#merch"
-                className="font-heading text-sm uppercase tracking-[0.2em] text-brand-muted/70 hover:text-brand-gold transition-colors duration-300"
+                className="font-heading text-sm uppercase tracking-[0.2em] text-brand-gold hover:text-brand-white transition-colors duration-300"
               >
                 Cloth
               </a>
@@ -199,7 +206,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={link.name}
-                    className="text-brand-muted/50 hover:text-brand-gold transition-all duration-300 hover:scale-110"
+                    className="text-brand-gold hover:text-brand-white transition-all duration-300 hover:scale-110"
                   >
                     {IconComponent && <IconComponent />}
                   </a>
@@ -210,7 +217,7 @@ export default function Footer() {
             {/* Email */}
             <a
               href="mailto:strangeloots@gmail.com"
-              className="text-sm text-brand-muted/50 hover:text-brand-gold transition-colors duration-300 tracking-wider"
+              className="text-sm text-brand-gold hover:text-brand-white transition-colors duration-300 tracking-wider"
             >
               strangeloots@gmail.com
             </a>
@@ -218,23 +225,21 @@ export default function Footer() {
 
           {/* Center: treasure chest + anti-gravity text */}
           <div className="flex flex-col items-center order-1 md:order-2">
-            {/* Anti-gravity text zone */}
-            <div className="relative h-24 w-full flex items-end justify-center overflow-visible">
-              <div className="absolute bottom-0 flex gap-[1px]">
-                {LETTERS.map((letter, i) => (
-                  <span
-                    key={i}
-                    className={`inline-block font-display text-2xl sm:text-3xl tracking-wider ${
-                      isExploded
-                        ? "animate-anti-gravity text-brand-gold"
-                        : "opacity-0"
-                    }`}
-                    style={isExploded ? getLetterStyle(i) : undefined}
-                  >
-                    {letter === " " ? "\u00A0" : letter}
-                  </span>
-                ))}
-              </div>
+            {/* Anti-gravity text zone — letters burst out from a single origin above the chest */}
+            <div className="relative h-32 w-full overflow-visible">
+              {LETTERS.map((letter, i) => (
+                <span
+                  key={i}
+                  className={`absolute left-1/2 bottom-0 -translate-x-1/2 inline-block font-display text-2xl sm:text-3xl tracking-wider ${
+                    isExploded
+                      ? "animate-anti-gravity text-brand-gold"
+                      : "opacity-0"
+                  }`}
+                  style={isExploded ? getLetterStyle(i) : undefined}
+                >
+                  {letter === " " ? "\u00A0" : letter}
+                </span>
+              ))}
             </div>
 
             {/* Chest */}

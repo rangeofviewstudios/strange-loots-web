@@ -45,6 +45,16 @@ export default function LinktreeModal() {
     }
   }, []);
 
+  useEffect(() => {
+    const handleOpen = () => {
+      sessionStorage.removeItem("sl-modal-dismissed");
+      setIsOpen(true);
+      requestAnimationFrame(() => setIsVisible(true));
+    };
+    window.addEventListener("sl:open-modal", handleOpen);
+    return () => window.removeEventListener("sl:open-modal", handleOpen);
+  }, []);
+
   const close = useCallback(() => {
     setIsVisible(false);
     setTimeout(() => {
@@ -106,9 +116,9 @@ export default function LinktreeModal() {
         <div className="w-12 h-px bg-brand-gold mb-6" />
 
         {/* Artist Name */}
-        <h1 className="font-display text-7xl sm:text-8xl tracking-wider text-brand-white mb-2 text-center">
+        <h2 className="font-display text-7xl sm:text-8xl tracking-wider text-brand-white mb-2 text-center">
           STRANGE LOOTS
-        </h1>
+        </h2>
 
         {/* Subtitle */}
         <p className="text-brand-gold text-xs uppercase tracking-[0.4em] mb-10 font-heading">
@@ -161,8 +171,7 @@ export default function LinktreeModal() {
 
 export function ReopenModalButton() {
   const handleClick = () => {
-    sessionStorage.removeItem("sl-modal-dismissed");
-    window.location.reload();
+    window.dispatchEvent(new CustomEvent("sl:open-modal"));
   };
 
   return (
