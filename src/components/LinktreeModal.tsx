@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { STREAMING_LINKS } from "@/lib/constants";
+import { STREAMING_LINKS, YOUTUBE_URL } from "@/lib/constants";
 
 function SpotifyIcon() {
   return (
@@ -23,6 +23,14 @@ function SoundCloudIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
       <path d="M1.175 12.225c-.051 0-.094.046-.101.1l-.233 2.154.233 2.105c.007.058.05.098.101.098.05 0 .09-.04.099-.098l.255-2.105-.27-2.154c0-.057-.045-.1-.09-.1m-.899.828c-.06 0-.091.037-.104.094L0 14.479l.165 1.308c0 .055.045.094.099.094.051 0 .09-.038.09-.094l.2-1.308-.2-1.332c0-.057-.04-.094-.09-.094m1.83-1.229c-.063 0-.12.045-.12.104l-.21 2.563.225 2.458c0 .06.045.12.12.12.06 0 .105-.061.12-.12l.24-2.458-.24-2.563c-.009-.06-.054-.104-.12-.104m.945-.089c-.075 0-.135.06-.15.135l-.193 2.64.21 2.544c.016.077.075.135.149.135.075 0 .135-.06.15-.135l.225-2.544-.225-2.64c-.015-.075-.075-.135-.15-.135m1.065.327c-.09 0-.149.075-.164.164l-.18 2.313.18 2.55c.015.09.075.164.164.164.09 0 .164-.074.164-.164l.209-2.55-.209-2.313c0-.089-.074-.164-.164-.164m1.05-.46c-.09 0-.18.075-.18.179l-.165 2.458.165 2.505c0 .104.09.179.18.179s.165-.075.18-.179l.195-2.505-.195-2.458c-.015-.104-.09-.179-.18-.179m1.095-.19c-.105 0-.195.09-.195.194l-.15 2.459.15 2.474c0 .12.09.21.195.21.104 0 .194-.09.194-.21l.176-2.474-.176-2.459c0-.105-.09-.194-.194-.194m1.11-.58c-.12 0-.209.09-.224.209l-.13 2.85.13 2.42c.015.119.105.209.224.209.12 0 .209-.09.225-.209l.15-2.42-.15-2.85c-.016-.12-.105-.21-.225-.21m1.094-.163c-.135 0-.239.105-.239.24l-.12 2.805.12 2.39c0 .135.104.24.239.24.12 0 .24-.105.24-.24l.135-2.39-.135-2.805c0-.135-.12-.24-.24-.24m1.095.072c-.135 0-.255.12-.255.255l-.09 2.52.09 2.37c0 .15.12.27.255.27.135 0 .255-.12.255-.27l.105-2.37-.105-2.52c0-.135-.12-.255-.255-.255m3.21-.065c-.045-.015-.105-.015-.15-.015-.195 0-.375.06-.525.165-.12-1.425-1.305-2.535-2.76-2.535-.375 0-.72.075-1.035.21-.12.06-.165.12-.165.24v5.085c0 .12.09.225.21.24h4.425c.87 0 1.575-.705 1.575-1.575 0-.87-.705-1.575-1.575-1.575" />
+    </svg>
+  );
+}
+
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
+      <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.08 0 12 0 12s0 3.92.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z" />
     </svg>
   );
 }
@@ -122,7 +130,7 @@ export default function LinktreeModal() {
 
         {/* Subtitle */}
         <p className="text-brand-gold text-xs uppercase tracking-[0.4em] mb-10 font-heading">
-          Tap to Stream
+          Tap to Stream · Watch
         </p>
 
         {/* Streaming Links */}
@@ -155,6 +163,35 @@ export default function LinktreeModal() {
               </a>
             );
           })}
+        </div>
+
+        {/* Watch — YouTube */}
+        <div className="w-full mt-2.5">
+          <a
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-4 w-full px-6 py-4 bg-white/[0.03] border border-white/[0.06] rounded-lg transition-all duration-300 hover:bg-white/[0.06] hover:border-brand-red/40"
+          >
+            <span className="text-brand-muted group-hover:text-brand-white transition-colors">
+              <YouTubeIcon />
+            </span>
+            <span className="font-heading text-lg tracking-wide text-brand-white/90">
+              YouTube
+            </span>
+            <span className="font-heading text-[0.6rem] uppercase tracking-[0.25em] text-brand-muted/50">
+              Watch
+            </span>
+            <svg
+              className="w-4 h-4 ml-auto text-brand-muted/50 group-hover:text-brand-red group-hover:translate-x-1 transition-all"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.5}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
         </div>
 
         {/* Enter Site */}

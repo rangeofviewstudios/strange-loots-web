@@ -32,4 +32,6 @@ export const SOCIAL_LINKS = [
   { name: "YouTube", url: "https://www.youtube.com/@Mr.Strangeloots/videos", icon: "youtube" },
 ] as const;
 
+export const YOUTUBE_URL = "https://www.youtube.com/@Mr.Strangeloots/videos";
+
 export const SHOP_URL = "https://strangeloots.com";

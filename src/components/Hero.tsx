@@ -1,11 +1,34 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { ReopenModalButton } from "./LinktreeModal";
 import { SHOP_URL } from "@/lib/constants";
+import { NIGERIA_IMAGES } from "@/lib/nigeria-images";
+
+/** Landscape frames only — the viewport plane is 16:9, portraits crop badly. */
+const HERO_STILLS = [
+  NIGERIA_IMAGES["nigeria-arrival-car"],
+  NIGERIA_IMAGES["nigeria-celebration"],
+];
+
+/** Frame 0 is the video; the rest are stills. */
+const FRAME_COUNT = HERO_STILLS.length + 1;
+const FRAME_MS = 6000;
 
 export default function Hero() {
   const canvasRef = useRef<HTMLDivElement>(null);
+  const [frame, setFrame] = useState(0);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) return;
+    const interval = setInterval(
+      () => setFrame((f) => (f + 1) % FRAME_COUNT),
+      FRAME_MS
+    );
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -104,16 +127,34 @@ export default function Hero() {
           className="relative w-[min(85vw,800px)] aspect-video"
           style={{ transformStyle: "preserve-3d" }}
         >
-          {/* Video layer */}
-          <div className="absolute inset-0 border border-white/[0.06] overflow-hidden">
+          {/* Media layer — video and Nigeria stills cross-fade in place */}
+          <div className="absolute inset-0 border border-white/[0.06] overflow-hidden bg-brand-black">
             <video
               src="/strangexrovvideo.mp4"
               autoPlay
               muted
               loop
               playsInline
-              className="w-full h-full object-cover brightness-[0.7]"
+              className={`absolute inset-0 w-full h-full object-cover brightness-[0.7] transition-opacity duration-[1500ms] ease-in-out ${
+                frame === 0 ? "opacity-100" : "opacity-0"
+              }`}
             />
+            {HERO_STILLS.map((still, i) => (
+              <Image
+                key={still.src}
+                src={still.src}
+                alt={still.alt}
+                fill
+                priority={i === 0}
+                placeholder="blur"
+                blurDataURL={still.blurDataURL}
+                sizes="(max-width: 900px) 85vw, 800px"
+                quality={78}
+                className={`object-cover brightness-[0.7] transition-opacity duration-[1500ms] ease-in-out ${
+                  frame === i + 1 ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
           </div>
 
           {/* Warm overlay for depth */}

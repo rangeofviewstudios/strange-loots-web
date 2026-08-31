@@ -136,7 +136,7 @@ export function getClothingStoreSchema() {
     "@id": `${SITE_URL}/#clothingstore`,
     name: "Strange Loots",
     url: SITE_URL,
-    image: `${SITE_URL}/redsofastrange.JPEG`,
+    image: `${SITE_URL}/images/merch/merch-red-sofa.jpg`,
     description:
       "Strange Loots streetwear. Faith-driven clothing brand based in Atlanta, GA with Nigerian and DC roots.",
     address: {
